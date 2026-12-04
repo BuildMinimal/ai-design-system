@@ -1,7 +1,7 @@
 # The Minimal Canon
 
 The rules an AI agent follows when designing or building UI. Rules are numbered
-and testable — an agent (or a validator) can check compliance. "SHOULD" rules
+and testable: an agent (or a validator) can check compliance. "SHOULD" rules
 may be broken only with a stated reason; "MUST" rules are never broken.
 
 ---
@@ -14,10 +14,10 @@ clear action beats a rich screen with five competing ones.
 
 ## 1. Hierarchy
 
-- 1.1 MUST: one primary action per screen. Everything else is secondary or tertiary — visually quieter.
+- 1.1 MUST: one primary action per screen. Everything else is secondary or tertiary; visually quieter.
 - 1.2 MUST: exactly one visual dominant per screen (one big number, one headline, one subject). Nothing else competes with it.
 - 1.3 SHOULD: at most 3 text sizes on one screen (with distinct roles: title / body / caption).
-- 1.4 SHOULD: hierarchy from size, weight, and whitespace — not from borders, boxes, and backgrounds. Reach for a box only when grouping fails without it.
+- 1.4 SHOULD: hierarchy from size, weight, and whitespace, not from borders, boxes, and backgrounds. Reach for a box only when grouping fails without it.
 
 ## 2. Spacing & layout
 
@@ -37,7 +37,7 @@ clear action beats a rich screen with five competing ones.
 ## 4. Color
 
 - 4.1 MUST: 1 accent color + neutral grays by default. Semantic colors (success/warning/error) are the only additions.
-- 4.2 SHOULD: color carries meaning, not mood. If removing the accent leaves the design working, the accent is decoration — cut it or give it a job.
+- 4.2 SHOULD: color carries meaning, not mood. If removing the accent leaves the design working, the accent is decoration; cut it or give it a job.
 - 4.3 MUST: text contrast ≥ 4.5:1; large text ≥ 3:1.
 - 4.4 SHOULD: at most 2 grays in a surface hierarchy (page / surface); more means the structure is wrong.
 - 4.5 MUST: no gradients as primary surface treatment. (Subtle, single-hue depth is allowed; decorative multi-hue is not.)
@@ -58,4 +58,4 @@ clear action beats a rich screen with five competing ones.
 
 - 7.1 MUST: before shipping, run the Review checklist (`skills/minimal-review`) or a conforming validator against the output. State the pass.
 - 7.2 SHOULD: generate tokens against `schema/tokens.schema.json`; validate with a conforming tool (e.g. ngCorex `build --dry-run`).
-- 7.3 When a platform pack exists (web, SwiftUI, …), its rules refine — never contradict — this canon. On conflict, canon wins.
+- 7.3 When a platform pack exists (web, SwiftUI, …), its rules refine, never contradict, this canon. On conflict, canon wins.
