@@ -16,4 +16,4 @@ Workflow for any UI task:
 3. **Build**: apply the canon. Check the anti-pattern catalog when in doubt.
 4. **Verify**: run `minimal-review` (or `ngcorex build --dry-run` for tokens) before declaring done; state the pass.
 
-Platform specifics come from packs (web, SwiftUI, …), loaded separately, never overriding the canon.
+Platform specifics come from packs in `packs/` (e.g. `packs/web`), loaded separately, never overriding the canon.

@@ -7,7 +7,8 @@ library. Rules, constraints, and anti-patterns an agent loads into context and
 follows when it designs or builds UI.
 
 - **Core canon** (`core/`): the opinionated rulebook, framework-agnostic
-- **Skills** (`skills/`): installable entry points (core, review, platform packs)
+- **Skills** (`skills/`): installable entry points (core, review)
+- **Platform packs** (`packs/`): thin platform layers that refine the canon (web)
 - **Schema** (`schema/`): the token contract agents generate against
 - **Validation**: machine-enforced compliance (ngCorex `--dry-run`, or any conforming validator)
 
