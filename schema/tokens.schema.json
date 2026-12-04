@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://buildminimal.dev/schema/tokens.schema.json",
+  "title": "Minimal token schema",
+  "description": "The token contract Minimal agents generate against. Deliberately small: a conforming token file for a typical app has fewer than 30 entries. Compatible with ngCorex tokens.json.",
+  "type": "object",
+  "properties": {
+    "spacing": {
+      "description": "4px scale only. Keys are canonical steps; agents must not invent intermediate values.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sm", "md", "lg"],
+      "properties": {
+        "xs": { "type": "string", "pattern": "^4px$" },
+        "sm": { "type": "string", "pattern": "^8px$" },
+        "md": { "type": "string", "pattern": "^(12|16)px$" },
+        "lg": { "type": "string", "pattern": "^(24|32)px$" },
+        "xl": { "type": "string", "pattern": "^(48|64)px$" }
+      }
+    },
+    "radius": {
+      "description": "One radius scale; radius follows surface size.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sm", "lg"],
+      "properties": {
+        "sm": { "type": "string", "pattern": "^[46]px$" },
+        "lg": { "type": "string", "pattern": "^(12|16)px$" }
+      }
+    },
+    "colors": {
+      "description": "One accent + neutrals + semantics. No brand palettes, no gradients.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["accent", "neutral"],
+      "properties": {
+        "accent": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
+        "neutral": {
+          "type": "object",
+          "maxProperties": 4,
+          "additionalProperties": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" }
+        },
+        "semantic": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "success": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
+            "warning": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
+            "error": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" }
+          }
+        }
+      }
+    },
+    "typography": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["fontFamily", "scale"],
+      "properties": {
+        "fontFamily": { "type": "string" },
+        "scale": {
+          "description": "Single-ratio derived scale, e.g. 16 * 1.25^n. Max 3 sizes per screen is enforced by canon, not schema.",
+          "type": "object",
+          "maxProperties": 5,
+          "additionalProperties": {
+            "type": "object",
+            "required": ["size", "lineHeight"],
+            "properties": {
+              "size": { "type": "string", "pattern": "^[0-9]+px$" },
+              "lineHeight": { "type": "number", "minimum": 1.2, "maximum": 2 },
+              "weight": { "type": "integer", "minimum": 400, "maximum": 800 }
+            }
+          }
+        }
+      }
+    },
+    "zIndex": { "type": "object", "maxProperties": 4 }
+  },
+  "required": ["spacing", "colors", "typography"]
+}
